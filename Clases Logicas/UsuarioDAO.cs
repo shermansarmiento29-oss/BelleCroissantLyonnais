@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
+using System.Windows.Forms;
 
 namespace Clases_Logicas
 {
@@ -35,7 +36,7 @@ namespace Clases_Logicas
             }
         }
 
-        //  Verificar correo duplicado //
+      
         public bool ExisteCorreo(string correo)
         {
             using (SqlConnection conexion = ObtenerConexion())
@@ -132,6 +133,7 @@ namespace Clases_Logicas
 
                 if (reader.Read())
                 {
+                   // MessageBox.Show("idUsuario en la BD es: " + reader["idUsuario"].ToString());
                     return new Usuario
                     {
                         IdUsuario = (int)reader["idUsuario"],
@@ -191,5 +193,53 @@ namespace Clases_Logicas
             }
         }
 
+        public string ObtenerPreguntaPorCorreo(string correo)
+        {
+            using (SqlConnection conexion = ObtenerConexion())
+            {
+                conexion.Open();
+                string consulta = @"SELECT ps.Pregunta
+                            FROM Usuarios u
+                            JOIN UsuarioPregunta up ON u.idUsuario = up.IdUsuario
+                            JOIN PreguntasSeguridad ps ON up.IdPregunta = ps.IdPregunta
+                            WHERE u.correo = @Correo";
+                SqlCommand comando = new SqlCommand(consulta, conexion);
+                comando.Parameters.AddWithValue("@Correo", correo);
+                object resultado = comando.ExecuteScalar();
+                return resultado == null ? null : resultado.ToString();
+            }
+        }
+
+        public bool VerificarRespuestaSeguridad(string correo, string respuesta)
+        {
+            using (SqlConnection conexion = ObtenerConexion())
+            {
+                conexion.Open();
+                string consulta = @"SELECT up.Respuesta
+                            FROM Usuarios u
+                            JOIN UsuarioPregunta up ON u.idUsuario = up.IdUsuario
+                            WHERE u.correo = @Correo";
+                SqlCommand comando = new SqlCommand(consulta, conexion);
+                comando.Parameters.AddWithValue("@Correo", correo);
+                object resultado = comando.ExecuteScalar();
+                if (resultado == null) return false;
+                return resultado.ToString() == CalcularHash(respuesta);
+            }
+        }
+
+        public bool ActualizarContrasena(string correo, string nuevaContrasena)
+        {
+            using (SqlConnection conexion = ObtenerConexion())
+            {
+                conexion.Open();
+                string consulta = "UPDATE Usuarios SET [contraseña]=@hash WHERE correo=@Correo";
+                SqlCommand comando = new SqlCommand(consulta, conexion);
+                comando.Parameters.AddWithValue("@hash", CalcularHash(nuevaContrasena));
+                comando.Parameters.AddWithValue("@Correo", correo);
+                int filas = comando.ExecuteNonQuery();
+                return filas > 0;
+            }
+        }
+       
     }
 }

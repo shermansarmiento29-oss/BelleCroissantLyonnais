@@ -42,6 +42,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPerfil));
             lblNombre = new Label();
             txtNombre = new TextBox();
             lblApellido = new Label();
@@ -70,14 +71,20 @@
             btnAgregarDireccion = new Button();
             btnGuardarDireccion = new Button();
             btnEliminarDireccion = new Button();
-            listViewPedidos = new ListView();
+            label5 = new Label();
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            dataGridView1 = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)pictureBoxPerfil).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(81, 230);
+            lblNombre.BackColor = Color.Transparent;
+            lblNombre.Location = new Point(126, 230);
             lblNombre.Margin = new Padding(4, 0, 4, 0);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(67, 20);
@@ -95,7 +102,8 @@
             // lblApellido
             // 
             lblApellido.AutoSize = true;
-            lblApellido.Location = new Point(81, 284);
+            lblApellido.BackColor = Color.Transparent;
+            lblApellido.Location = new Point(126, 284);
             lblApellido.Margin = new Padding(4, 0, 4, 0);
             lblApellido.Name = "lblApellido";
             lblApellido.Size = new Size(69, 20);
@@ -113,7 +121,8 @@
             // lblCorreo
             // 
             lblCorreo.AutoSize = true;
-            lblCorreo.Location = new Point(81, 337);
+            lblCorreo.BackColor = Color.Transparent;
+            lblCorreo.Location = new Point(126, 337);
             lblCorreo.Margin = new Padding(4, 0, 4, 0);
             lblCorreo.Name = "lblCorreo";
             lblCorreo.Size = new Size(135, 20);
@@ -133,7 +142,8 @@
             // lblTelefono
             // 
             lblTelefono.AutoSize = true;
-            lblTelefono.Location = new Point(81, 391);
+            lblTelefono.BackColor = Color.Transparent;
+            lblTelefono.Location = new Point(126, 391);
             lblTelefono.Margin = new Padding(4, 0, 4, 0);
             lblTelefono.Name = "lblTelefono";
             lblTelefono.Size = new Size(70, 20);
@@ -151,18 +161,20 @@
             // chkSuscripcion
             // 
             chkSuscripcion.AutoSize = true;
-            chkSuscripcion.Location = new Point(321, 449);
+            chkSuscripcion.BackColor = Color.Transparent;
+            chkSuscripcion.Location = new Point(335, 424);
             chkSuscripcion.Margin = new Padding(4, 5, 4, 5);
             chkSuscripcion.Name = "chkSuscripcion";
             chkSuscripcion.Size = new Size(228, 24);
             chkSuscripcion.TabIndex = 8;
             chkSuscripcion.Text = "Suscribirse a la lista de correo";
-            chkSuscripcion.UseVisualStyleBackColor = true;
+            chkSuscripcion.UseVisualStyleBackColor = false;
             // 
             // lblMetodoEntrega
             // 
             lblMetodoEntrega.AutoSize = true;
-            lblMetodoEntrega.Location = new Point(81, 485);
+            lblMetodoEntrega.BackColor = Color.Transparent;
+            lblMetodoEntrega.Location = new Point(126, 478);
             lblMetodoEntrega.Margin = new Padding(4, 0, 4, 0);
             lblMetodoEntrega.Name = "lblMetodoEntrega";
             lblMetodoEntrega.Size = new Size(207, 20);
@@ -172,40 +184,43 @@
             // radioRecogida
             // 
             radioRecogida.AutoSize = true;
+            radioRecogida.BackColor = Color.Transparent;
             radioRecogida.Location = new Point(267, 523);
             radioRecogida.Margin = new Padding(4, 5, 4, 5);
             radioRecogida.Name = "radioRecogida";
             radioRecogida.Size = new Size(93, 24);
             radioRecogida.TabIndex = 10;
             radioRecogida.Text = "Recogida";
-            radioRecogida.UseVisualStyleBackColor = true;
+            radioRecogida.UseVisualStyleBackColor = false;
             // 
             // radioEntrega
             // 
             radioEntrega.AutoSize = true;
+            radioEntrega.BackColor = Color.Transparent;
             radioEntrega.Location = new Point(401, 523);
             radioEntrega.Margin = new Padding(4, 5, 4, 5);
             radioEntrega.Name = "radioEntrega";
             radioEntrega.Size = new Size(81, 24);
             radioEntrega.TabIndex = 11;
             radioEntrega.Text = "Entrega";
-            radioEntrega.UseVisualStyleBackColor = true;
+            radioEntrega.UseVisualStyleBackColor = false;
             // 
             // lblMensaje
             // 
+            lblMensaje.BackColor = Color.Transparent;
             lblMensaje.ForeColor = Color.Green;
-            lblMensaje.Location = new Point(69, 564);
+            lblMensaje.Location = new Point(436, 472);
             lblMensaje.Margin = new Padding(4, 0, 4, 0);
             lblMensaje.Name = "lblMensaje";
-            lblMensaje.Size = new Size(480, 46);
+            lblMensaje.Size = new Size(280, 46);
             lblMensaje.TabIndex = 12;
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(240, 628);
+            btnGuardar.Location = new Point(200, 573);
             btnGuardar.Margin = new Padding(4, 5, 4, 5);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(133, 46);
+            btnGuardar.Size = new Size(133, 34);
             btnGuardar.TabIndex = 13;
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = true;
@@ -213,10 +228,10 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(387, 628);
+            btnCancelar.Location = new Point(401, 569);
             btnCancelar.Margin = new Padding(4, 5, 4, 5);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(133, 46);
+            btnCancelar.Size = new Size(133, 34);
             btnCancelar.TabIndex = 14;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -224,15 +239,17 @@
             // 
             // pictureBoxPerfil
             // 
-            pictureBoxPerfil.Location = new Point(240, 12);
+            pictureBoxPerfil.Location = new Point(187, 31);
             pictureBoxPerfil.Name = "pictureBoxPerfil";
             pictureBoxPerfil.Size = new Size(220, 127);
+            pictureBoxPerfil.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBoxPerfil.TabIndex = 15;
             pictureBoxPerfil.TabStop = false;
+            pictureBoxPerfil.Click += pictureBoxPerfil_Click;
             // 
             // buttonImagen
             // 
-            buttonImagen.Location = new Point(278, 165);
+            buttonImagen.Location = new Point(227, 166);
             buttonImagen.Margin = new Padding(4, 5, 4, 5);
             buttonImagen.Name = "buttonImagen";
             buttonImagen.Size = new Size(133, 37);
@@ -244,7 +261,8 @@
             // lblDirecciones
             // 
             lblDirecciones.AutoSize = true;
-            lblDirecciones.Location = new Point(60, 680);
+            lblDirecciones.BackColor = Color.Transparent;
+            lblDirecciones.Location = new Point(60, 656);
             lblDirecciones.Name = "lblDirecciones";
             lblDirecciones.Size = new Size(114, 20);
             lblDirecciones.TabIndex = 17;
@@ -252,14 +270,14 @@
             // 
             // listBoxDirecciones
             // 
-            listBoxDirecciones.Location = new Point(60, 707);
+            listBoxDirecciones.Location = new Point(60, 683);
             listBoxDirecciones.Name = "listBoxDirecciones";
             listBoxDirecciones.Size = new Size(300, 144);
             listBoxDirecciones.TabIndex = 18;
             // 
             // txtDireccionTexto
             // 
-            txtDireccionTexto.Location = new Point(383, 707);
+            txtDireccionTexto.Location = new Point(383, 683);
             txtDireccionTexto.Name = "txtDireccionTexto";
             txtDireccionTexto.PlaceholderText = "Dirección (calle y número)";
             txtDireccionTexto.Size = new Size(292, 27);
@@ -267,7 +285,7 @@
             // 
             // txtCodigoPostal
             // 
-            txtCodigoPostal.Location = new Point(383, 742);
+            txtCodigoPostal.Location = new Point(383, 718);
             txtCodigoPostal.Name = "txtCodigoPostal";
             txtCodigoPostal.PlaceholderText = "Código postal";
             txtCodigoPostal.Size = new Size(140, 27);
@@ -275,7 +293,7 @@
             // 
             // txtCiudad
             // 
-            txtCiudad.Location = new Point(535, 742);
+            txtCiudad.Location = new Point(535, 718);
             txtCiudad.Name = "txtCiudad";
             txtCiudad.PlaceholderText = "Ciudad";
             txtCiudad.Size = new Size(140, 27);
@@ -283,7 +301,7 @@
             // 
             // txtPais
             // 
-            txtPais.Location = new Point(383, 777);
+            txtPais.Location = new Point(383, 753);
             txtPais.Name = "txtPais";
             txtPais.PlaceholderText = "País";
             txtPais.Size = new Size(292, 27);
@@ -291,7 +309,7 @@
             // 
             // txtEtiqueta
             // 
-            txtEtiqueta.Location = new Point(383, 812);
+            txtEtiqueta.Location = new Point(383, 788);
             txtEtiqueta.Name = "txtEtiqueta";
             txtEtiqueta.PlaceholderText = "Etiqueta (ej: Casa, Trabajo)";
             txtEtiqueta.Size = new Size(292, 27);
@@ -300,16 +318,17 @@
             // chkEsPreferida
             // 
             chkEsPreferida.AutoSize = true;
-            chkEsPreferida.Location = new Point(383, 847);
+            chkEsPreferida.BackColor = Color.Transparent;
+            chkEsPreferida.Location = new Point(383, 823);
             chkEsPreferida.Name = "chkEsPreferida";
             chkEsPreferida.Size = new Size(184, 24);
             chkEsPreferida.TabIndex = 24;
             chkEsPreferida.Text = "Marcar como preferida";
-            chkEsPreferida.UseVisualStyleBackColor = true;
+            chkEsPreferida.UseVisualStyleBackColor = false;
             // 
             // btnAgregarDireccion
             // 
-            btnAgregarDireccion.Location = new Point(187, 877);
+            btnAgregarDireccion.Location = new Point(187, 853);
             btnAgregarDireccion.Name = "btnAgregarDireccion";
             btnAgregarDireccion.Size = new Size(120, 37);
             btnAgregarDireccion.TabIndex = 25;
@@ -319,7 +338,7 @@
             // 
             // btnGuardarDireccion
             // 
-            btnGuardarDireccion.Location = new Point(315, 877);
+            btnGuardarDireccion.Location = new Point(315, 853);
             btnGuardarDireccion.Name = "btnGuardarDireccion";
             btnGuardarDireccion.Size = new Size(120, 37);
             btnGuardarDireccion.TabIndex = 26;
@@ -329,7 +348,7 @@
             // 
             // btnEliminarDireccion
             // 
-            btnEliminarDireccion.Location = new Point(443, 877);
+            btnEliminarDireccion.Location = new Point(443, 853);
             btnEliminarDireccion.Name = "btnEliminarDireccion";
             btnEliminarDireccion.Size = new Size(120, 37);
             btnEliminarDireccion.TabIndex = 27;
@@ -337,20 +356,72 @@
             btnEliminarDireccion.UseVisualStyleBackColor = true;
             btnEliminarDireccion.Click += btnEliminarDireccion_Click_1;
             // 
-            // listViewPedidos
+            // label5
             // 
-            listViewPedidos.Location = new Point(60, 934);
-            listViewPedidos.Name = "listViewPedidos";
-            listViewPedidos.Size = new Size(615, 121);
-            listViewPedidos.TabIndex = 28;
-            listViewPedidos.UseCompatibleStateImageBehavior = false;
+            label5.AutoSize = true;
+            label5.BackColor = Color.Transparent;
+            label5.Font = new Font("Segoe UI Black", 13.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label5.Location = new Point(443, 31);
+            label5.Name = "label5";
+            label5.Size = new Size(127, 31);
+            label5.TabIndex = 30;
+            label5.Text = "MI PERFIL";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Location = new Point(436, 73);
+            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(280, 50);
+            label1.TabIndex = 31;
+            label1.Text = "Gestiona tu informacion personal \r\ny tus direciones ";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.Transparent;
+            label2.Location = new Point(4, 449);
+            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(735, 20);
+            label2.TabIndex = 32;
+            label2.Text = "-------------------------------------------------------------------------------------------------------------------------";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.BackColor = Color.Transparent;
+            label3.Location = new Point(4, 627);
+            label3.Margin = new Padding(4, 0, 4, 0);
+            label3.Name = "label3";
+            label3.Size = new Size(735, 20);
+            label3.TabIndex = 33;
+            label3.Text = "-------------------------------------------------------------------------------------------------------------------------";
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Location = new Point(60, 933);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowHeadersWidth = 51;
+            dataGridView1.Size = new Size(550, 118);
+            dataGridView1.TabIndex = 34;
             // 
             // FormPerfil
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.Bisque;
+            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             ClientSize = new Size(742, 1091);
-            Controls.Add(listViewPedidos);
+            Controls.Add(dataGridView1);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(label5);
             Controls.Add(buttonImagen);
             Controls.Add(pictureBoxPerfil);
             Controls.Add(lblNombre);
@@ -384,13 +455,19 @@
             Name = "FormPerfil";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Belle Croissant Lyonnais - Mi Perfil";
+            Load += FormPerfil_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBoxPerfil).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         private PictureBox pictureBoxPerfil;
         private Button buttonImagen;
-        private ListView listViewPedidos;
+        private Label label5;
+        private Label label1;
+        private Label label2;
+        private Label label3;
+        private DataGridView dataGridView1;
     }
 }

@@ -14,6 +14,7 @@ namespace BelleCroissantLyonnaisApp
         private List<Direccion> direccionesActuales = new List<Direccion>();
         private int idUsuarioActual;
         private string rutaImagenSeleccionada = "";
+        private Usuario usuarioActual;
 
         public FormPerfil(string correo)
         {
@@ -22,6 +23,7 @@ namespace BelleCroissantLyonnaisApp
             CargarDatosUsuario();
             CargarDirecciones();
             CargarPedidos();
+            this.usuarioActual = usuarioActual;
         }
 
         private void CargarDirecciones()
@@ -42,7 +44,7 @@ namespace BelleCroissantLyonnaisApp
             listBoxDirecciones.Items.Clear();
             foreach (var d in direccionesActuales)
             {
-                string estrella = d.EsPreferida ? "★ " : "";
+                string estrella = d.EsPreferida ? "⭐ " : "";
                 listBoxDirecciones.Items.Add($"{estrella}{d.Etiqueta}: {d.DireccionTexto}, {d.Ciudad}");
             }
         }
@@ -66,59 +68,31 @@ namespace BelleCroissantLyonnaisApp
         {
             Usuario usuario = usuarioDAO.ObtenerUsuarioPorCorreo(correoUsuario);
 
-            if (usuario == null)
+            usuarioActual = usuario;
+
+            txtNombre.Text = usuarioActual.Nombre;
+            txtApellido.Text = usuarioActual.Apellido;
+            txtCorreo.Text = usuarioActual.Correo;
+            txtTelefono.Text = usuarioActual.Telefono;
+            chkSuscripcion.Checked = usuarioActual.Suscripcion;
+
+            string rutaPredeterminada = Path.Combine(
+                Application.StartupPath,
+                "Imagen",
+                "imagen usuario.jpg");
+
+            if (!string.IsNullOrWhiteSpace(usuarioActual.Imagen) &&
+                File.Exists(usuarioActual.Imagen))
             {
-                MessageBox.Show("No se pudo cargar el perfil.");
-                this.Close();
-                return;
+                pictureBoxPerfil.Image = Image.FromFile(usuarioActual.Imagen);
+            }
+            else if (File.Exists(rutaPredeterminada))
+            {
+                pictureBoxPerfil.Image = Image.FromFile(rutaPredeterminada);
             }
 
-            txtNombre.Text = usuario.Nombre;
-            txtApellido.Text = usuario.Apellido;
-            txtCorreo.Text = usuario.Correo;
-            txtTelefono.Text = usuario.Telefono;
-            chkSuscripcion.Checked = usuario.Suscripcion;
-            /*
-            // --- Imagen de perfil ---
-            string rutaImagenPredeterminada = Path.Combine(Application.StartupPath, "Images", "default.png");
-
-            if (!string.IsNullOrEmpty(usuario.Imagen))
-            {
-                string rutaCompleta = Path.Combine(Application.StartupPath, usuario.Imagen);
-                if (File.Exists(rutaCompleta))
-                {
-                    pictureBoxPerfil.Image = Image.FromFile(rutaCompleta);
-                    rutaImagenSeleccionada = usuario.Imagen;
-                }
-                else
-                {
-                    // el usuario tiene una ruta guardada pero el archivo ya no existe
-                    pictureBoxPerfil.Image = Image.FromFile(rutaImagenPredeterminada);
-                    rutaImagenSeleccionada = "";
-                }
-            }
-            else
-            {
-                // el usuario nunca subió foto
-                pictureBoxPerfil.Image = Image.FromFile(rutaImagenPredeterminada);
-                rutaImagenSeleccionada = "";
-            }
-
-            // Marcar el radio button correcto según lo guardado
-            if (usuario.IdMetodoEntrega != 0)
-            {
-                var metodos = usuarioDAO.ObtenerMetodosEntrega();
-                foreach (var m in metodos)
-                {
-                    if (m.IdMetodoEntrega == usuario.IdMetodoEntrega)
-                    {
-                        if (m.NombreMetodo == "Recogida") radioRecogida.Checked = true;
-                        else if (m.NombreMetodo == "Entrega") radioEntrega.Checked = true;
-                    }
-                }
-            }*/
+            pictureBoxPerfil.SizeMode = PictureBoxSizeMode.StretchImage;
         }
-
 
 
         private void btnCancelar_Click(object sender, EventArgs e)
@@ -143,6 +117,11 @@ namespace BelleCroissantLyonnaisApp
                 lblMensaje.Text = "Nombre y apellido son obligatorios.";
                 return;
             }
+            if (!string.IsNullOrEmpty(rutaImagenSeleccionada))
+            {
+                usuarioActual.Imagen = rutaImagenSeleccionada;
+            }
+
 
             int idMetodo = 0;
             var metodos = usuarioDAO.ObtenerMetodosEntrega();
@@ -158,7 +137,7 @@ namespace BelleCroissantLyonnaisApp
                 Apellido = txtApellido.Text.Trim(),
                 Correo = correoUsuario,
                 Telefono = txtTelefono.Text.Trim(),
-                Imagen = "",
+                Imagen = string.IsNullOrEmpty(rutaImagenSeleccionada) ? usuarioActual.Imagen : rutaImagenSeleccionada,
                 Suscripcion = chkSuscripcion.Checked,
                 IdMetodoEntrega = idMetodo
             };
@@ -178,7 +157,7 @@ namespace BelleCroissantLyonnaisApp
 
         private void btnAgregarDireccion_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("idUsuarioActual es: " + idUsuarioActual);
+           // MessageBox.Show("idUsuarioActual es: " + idUsuarioActual);
 
             if (string.IsNullOrWhiteSpace(txtDireccionTexto.Text) ||
                 string.IsNullOrWhiteSpace(txtCodigoPostal.Text) ||
@@ -302,19 +281,28 @@ namespace BelleCroissantLyonnaisApp
             }
         }
         private void CargarPedidos()
+        
         {
             var pedidos = pedidoDAO.ObtenerPedidosPorUsuario(idUsuarioActual);
+            dataGridView1.DataSource = pedidos;
 
-            listViewPedidos.Items.Clear();
-            foreach (var p in pedidos)
+            // Renombra las columnas para que se vean en español, más claras
+            if (dataGridView1.Columns["IdPedido"] != null)
+                dataGridView1.Columns["IdPedido"].HeaderText = "ID Pedido";
+            if (dataGridView1.Columns["FechaPedido"] != null)
             {
-                ListViewItem item = new ListViewItem(p.IdPedido.ToString());
-                item.SubItems.Add(p.FechaPedido.ToString("dd/MM/yyyy"));
-                item.SubItems.Add(p.Total.ToString("C")); // formato de moneda
-                item.SubItems.Add(p.NombreEstado);
-                listViewPedidos.Items.Add(item);
+                dataGridView1.Columns["FechaPedido"].HeaderText = "Fecha";
+                dataGridView1.Columns["FechaPedido"].DefaultCellStyle.Format = "dd/MM/yyyy";
             }
+            if (dataGridView1.Columns["Total"] != null)
+            {
+                dataGridView1.Columns["Total"].HeaderText = "Total";
+                dataGridView1.Columns["Total"].DefaultCellStyle.Format = "C";
+            }
+            if (dataGridView1.Columns["NombreEstado"] != null)
+                dataGridView1.Columns["NombreEstado"].HeaderText = "Estado";
         }
+        
 
         private void buttonImagen_Click(object sender, EventArgs e)
         {
@@ -324,29 +312,41 @@ namespace BelleCroissantLyonnaisApp
 
             if (abrir.ShowDialog() == DialogResult.OK)
             {
-                try
-                {
-                    string carpetaImagenes = Path.Combine(Application.StartupPath, "Images");
-                    if (!Directory.Exists(carpetaImagenes))
-                        Directory.CreateDirectory(carpetaImagenes);
+                rutaImagenSeleccionada = abrir.FileName;
+                pictureBoxPerfil.Image = Image.FromFile(rutaImagenSeleccionada);
+                pictureBoxPerfil.SizeMode = PictureBoxSizeMode.StretchImage;
 
-                    string nombreArchivo = correoUsuario + "_" + Path.GetFileName(abrir.FileName);
-                    string rutaDestino = Path.Combine(carpetaImagenes, nombreArchivo);
+            }
+        }
 
-                    File.Copy(abrir.FileName, rutaDestino, true); // copia el archivo, sobrescribe si ya existe
+        private void pictureBoxPerfil_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog abrir = new OpenFileDialog();
+            abrir.Filter = "Imagenes|*.jpg;*.jpeg;*.png;*.bmp";
 
-                    pictureBoxPerfil.Image = Image.FromFile(rutaDestino);
-                    pictureBoxPerfil.SizeMode = PictureBoxSizeMode.StretchImage;
+            if (abrir.ShowDialog() == DialogResult.OK)
+            {
+                rutaImagenSeleccionada = abrir.FileName;
+                pictureBoxPerfil.Image = Image.FromFile(rutaImagenSeleccionada);
+                pictureBoxPerfil.SizeMode = PictureBoxSizeMode.StretchImage;
+            }
+        }
 
-                    rutaImagenSeleccionada = Path.Combine("Images", nombreArchivo); // esto es lo que se guarda en la BD
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("No se pudo cargar la imagen: " + ex.Message);
-                }
-
-
-            }  
+        private void FormPerfil_Load(object sender, EventArgs e)
+        {
+            if (usuarioActual.IdMetodoEntrega == 1)
+            {
+                radioRecogida.Checked = true;
+            }
+            else if (usuarioActual.IdMetodoEntrega == 2)
+            {
+                radioEntrega.Checked = true;
+            }
+            if (!string.IsNullOrEmpty(usuarioActual.Imagen) && File.Exists(usuarioActual.Imagen))
+            {
+                pictureBoxPerfil.Image = Image.FromFile(usuarioActual.Imagen);
+            }
+           // string ruta = Path.Combine(Application.StartupPath.Imagen)
         }
     }
 

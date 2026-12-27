@@ -26,7 +26,7 @@ namespace BelleCroissantLyonnaisApp
 
 
 
-     
+
 
         private void buttonRegistrar_Click(object sender, EventArgs e)
         {
@@ -44,7 +44,7 @@ namespace BelleCroissantLyonnaisApp
                 return;
             }
 
-            // 2. Combo de pregunta seleccionado (ANTES de usar su valor)
+            // 2. Combo de pregunta seleccionado 
             if (comboBox1.SelectedIndex == -1 || comboBox1.SelectedValue == null)
             {
                 MessageBox.Show("Seleccione una pregunta de seguridad.");
@@ -52,10 +52,9 @@ namespace BelleCroissantLyonnaisApp
                 return;
             }
 
-            // 3. Formato de correo
-            if (!Regex.IsMatch(textBoxCorreo.Text, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            if (!textBoxCorreo.Text.Contains("@") || !textBoxCorreo.Text.Contains("."))
             {
-                MessageBox.Show("El formato del correo electrónico no es válido.");
+                MessageBox.Show("Ingrese un correo válido.");
                 textBoxCorreo.Focus();
                 return;
             }
@@ -76,7 +75,7 @@ namespace BelleCroissantLyonnaisApp
                 return;
             }
 
-            // 6. Armar el objeto Usuario
+            
             Usuario nuevoUsuario = new Usuario
             {
                 Nombre = textBox1nombre.Text.Trim(),
@@ -91,7 +90,7 @@ namespace BelleCroissantLyonnaisApp
 
             if (resultado)
             {
-                // 8. Insertar la pregunta de seguridad asociada
+                
                 int idPregunta = Convert.ToInt32(comboBox1.SelectedValue);
                 usuarioDAO.InsertarPreguntaSeguridad(nuevoUsuario.Correo, idPregunta, textBoxRespuestaseguridad.Text.Trim());
 
@@ -110,8 +109,13 @@ namespace BelleCroissantLyonnaisApp
         {
             this.Close();
 
-            FormLogin formlogin = new FormLogin(); 
+            FormLogin formlogin = new FormLogin();
             formlogin.Show();
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

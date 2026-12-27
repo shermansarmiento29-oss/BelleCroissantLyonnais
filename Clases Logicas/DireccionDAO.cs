@@ -6,7 +6,7 @@ namespace Clases_Logicas
 {
     public class DireccionDAO : Conexion
     {
-      
+
         public List<Direccion> ObtenerDireccionesPorUsuario(int idUsuario)
         {
             List<Direccion> lista = new List<Direccion>();
@@ -14,11 +14,11 @@ namespace Clases_Logicas
             using (SqlConnection conexion = ObtenerConexion())
             {
                 conexion.Open();
-                string consulta = @"SELECT ud.IdUsuarioDireccion, d.idDireccion, d.direccion, d.codigoPostal, d.ciudad, d.pais,
-                                    ud.Etiqueta, ud.EsPreferida
-                                    FROM UsuarioDireccion ud
-                                    JOIN Direcciones d ON ud.IdDireccion = d.idDireccion
-                                    WHERE ud.IdUsuario = @IdUsuario";
+                string consulta = @"SELECT ud.IdUsuarioDireccion, d.idDireccion, d.direccion, d.codigoPostal, d.ciudad, d.[País],
+                            ud.Etiqueta, ud.EsPreferida
+                            FROM UsuarioDireccion ud
+                            JOIN Direcciones d ON ud.IdDireccion = d.idDireccion
+                            WHERE ud.IdUsuario = @IdUsuario";
                 SqlCommand comando = new SqlCommand(consulta, conexion);
                 comando.Parameters.AddWithValue("@IdUsuario", idUsuario);
                 SqlDataReader reader = comando.ExecuteReader();
@@ -32,7 +32,7 @@ namespace Clases_Logicas
                         DireccionTexto = reader["direccion"].ToString(),
                         CodigoPostal = reader["codigoPostal"].ToString(),
                         Ciudad = reader["ciudad"].ToString(),
-                        Pais = reader["pais"].ToString(),
+                        Pais = reader["País"].ToString(),
                         Etiqueta = reader["Etiqueta"] == DBNull.Value ? "" : reader["Etiqueta"].ToString(),
                         EsPreferida = (bool)reader["EsPreferida"]
                     });
@@ -48,9 +48,9 @@ namespace Clases_Logicas
             {
                 conexion.Open();
 
-                string consultaDireccion = @"INSERT INTO Direcciones (direccion, codigoPostal, ciudad, pais)
-                                            OUTPUT INSERTED.idDireccion
-                                            VALUES (@direccion, @codigoPostal, @ciudad, @pais)";
+                string consultaDireccion = @"INSERT INTO Direcciones (direccion, codigoPostal, ciudad, [País])
+                            OUTPUT INSERTED.idDireccion
+                            VALUES (@direccion, @codigoPostal, @ciudad, @pais)"; 
                 SqlCommand comandoDireccion = new SqlCommand(consultaDireccion, conexion);
                 comandoDireccion.Parameters.AddWithValue("@direccion", d.DireccionTexto);
                 comandoDireccion.Parameters.AddWithValue("@codigoPostal", d.CodigoPostal);
@@ -82,7 +82,7 @@ namespace Clases_Logicas
             {
                 conexion.Open();
                 string consulta = @"UPDATE Direcciones SET direccion=@direccion, codigoPostal=@codigoPostal,
-                                    ciudad=@ciudad, pais=@pais WHERE idDireccion=@idDireccion";
+                            ciudad=@ciudad, [País]=@pais WHERE idDireccion=@idDireccion";
                 SqlCommand comando = new SqlCommand(consulta, conexion);
                 comando.Parameters.AddWithValue("@direccion", d.DireccionTexto);
                 comando.Parameters.AddWithValue("@codigoPostal", d.CodigoPostal);
